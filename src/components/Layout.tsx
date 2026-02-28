@@ -39,6 +39,12 @@ const Layout = () => {
             >
               Profile
             </Link>
+            <Link
+              to="/app/clients"
+              className="block px-3 py-2 rounded hover:bg-gray-700"
+            >
+              Clients
+            </Link>
           </nav>
         </aside>
 

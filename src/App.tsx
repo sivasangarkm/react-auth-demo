@@ -5,6 +5,10 @@ import Welcome from "./pages/Welcome";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import Profile from "./pages/Profile";
 
+// 👇 add these
+import ClientSearch from "./pages/Clients/ClientSearch";
+import ClientForm from "./pages/Clients/ClientForm";
+
 function App() {
   return (
     <BrowserRouter>
@@ -17,6 +21,11 @@ function App() {
           <Route path="/app" element={<Layout />}>
             <Route path="welcome" element={<Welcome />} />
             <Route path="profile" element={<Profile />} />
+
+            {/* ✅ ADD CLIENT ROUTES HERE */}
+            <Route path="clients" element={<ClientSearch />} />
+            <Route path="clients/new" element={<ClientForm />} />
+            <Route path="clients/edit/:id" element={<ClientForm />} />
           </Route>
         </Route>
       </Routes>
