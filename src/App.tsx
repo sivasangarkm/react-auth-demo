@@ -7,7 +7,11 @@ import Profile from "./pages/Profile";
 
 // 👇 add these
 import ClientSearch from "./pages/Clients/ClientSearch";
+import ClientDetails from "./pages/Clients/ClientDetails";
 import ClientForm from "./pages/Clients/ClientForm";
+
+import QuotationForm from "./pages/Quotations/QuotationForm";
+import QuotationList from "./pages/Quotations/QuotationList";
 
 function App() {
   return (
@@ -26,6 +30,10 @@ function App() {
             <Route path="clients" element={<ClientSearch />} />
             <Route path="clients/new" element={<ClientForm />} />
             <Route path="clients/edit/:id" element={<ClientForm />} />
+            <Route path="clients/:id" element={<ClientDetails />} />
+
+            <Route path="/app/quotations" element={<QuotationList />} />
+            <Route path="/app/quotations/create" element={<QuotationForm />} />
           </Route>
         </Route>
       </Routes>
