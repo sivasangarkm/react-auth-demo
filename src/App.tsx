@@ -12,6 +12,7 @@ import ClientForm from "./pages/Clients/ClientForm";
 
 import QuotationForm from "./pages/Quotations/QuotationForm";
 import QuotationList from "./pages/Quotations/QuotationList";
+import QuotationDetails from "./pages/Quotations/QuotationDetails";
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
 
             <Route path="/app/quotations" element={<QuotationList />} />
             <Route path="/app/quotations/create" element={<QuotationForm />} />
+            <Route path="quotations/:id" element={<QuotationDetails />} />
           </Route>
         </Route>
       </Routes>

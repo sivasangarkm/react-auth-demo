@@ -7,7 +7,6 @@ const QuotationForm = () => {
   const navigate = useNavigate();
 
   const [quotation, setQuotation] = useState<Quotation>({
-    quoteNumber: "",
     quoteDate: new Date().toISOString().substring(0, 10),
     expiryDate: "",
     clientId: 1,
@@ -57,7 +56,20 @@ const QuotationForm = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await createQuotation(quotation);
+
+    const payload = {
+      quoteDate: quotation.quoteDate,
+      expiryDate: quotation.expiryDate || null,
+      clientId: quotation.clientId,
+      companyProfileId: quotation.companyProfileId,
+      createdBy: quotation.createdBy,
+      termNote: quotation.termNote,
+      items: quotation.items,
+    };
+
+    console.log("Sending:", payload);
+
+    await createQuotation(payload as any);
     navigate("/app/quotations");
   };
 
@@ -96,7 +108,7 @@ const QuotationForm = () => {
             </label>
             <input
               type="date"
-              value={quotation.expiryDate}
+              value={quotation.expiryDate ?? ""}
               onChange={(e) =>
                 setQuotation({ ...quotation, expiryDate: e.target.value })
               }
